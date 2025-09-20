@@ -4,32 +4,24 @@ import java.util.ArrayList;
 import java.util.*;
 
 public class Game {
-    private ArrayList<Player> regList;
-    private HashSet<String> regListName;
+    private HashMap<String, Player> regList;
 
     public Game() {
-        regList = new ArrayList<>();
-        regListName = new HashSet<>();
+        regList = new HashMap<>();
     }
 
-    public List<Player> getRegList() {
+    public HashMap<String, Player> getRegList() {
         return regList;
     }
 
     public boolean register(Player player) {
-        if (regListName.contains(player.getName())) return false;
-        regList.add(player);
-        regListName.add(player.getName());
+        if (regList.containsKey(player.getName())) return false;
+        regList.put(player.getName(), player);
         return true;
     }
 
     public Player findByName(String name) {
-        for (Player player : regList) {
-            if (player.getName().equals(name)) {
-                return player;
-            }
-        }
-        return null;
+        return regList.get(name);
     }
 
     public int round(String playerName1, String playerName2) {
@@ -50,5 +42,4 @@ public class Game {
             return 0;
         }
     }
-
 }
