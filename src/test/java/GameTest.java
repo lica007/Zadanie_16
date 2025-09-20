@@ -4,9 +4,7 @@ import ru.netology.statistic.Game;
 import ru.netology.statistic.NotRegisteredException;
 import ru.netology.statistic.Player;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class GameTest {
     Player play1 = new Player(1, "Asy555", 15);
@@ -26,8 +24,8 @@ public class GameTest {
         game.register(play5);
         game.register(play3);
 
-        List<Player> expected = Arrays.asList(play1, play2, play3, play4, play5);
-        List<Player> actual = game.getRegList();
+        Set<Player> expected = new HashSet<>(Arrays.asList(play1, play2, play3, play4, play5));
+        Set<Player> actual = new HashSet<>(game.getRegList().values());
 
         Assertions.assertEquals(expected, actual);
     }
